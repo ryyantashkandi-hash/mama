@@ -86,7 +86,7 @@
 
   .card-view{
     all:unset; display:flex; flex-direction:column; align-items:center; justify-content:center;
-    width:100%; min-height:118px; gap:8px; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    width:100%; min-height:104px; gap:10px; cursor:pointer; -webkit-tap-highlight-color:transparent;
   }
   .card-view:active{ transform:scale(0.96); }
 
@@ -95,6 +95,9 @@
     color:var(--rose-d); background:var(--rose-bg); border-radius:999px;
     width:26px; height:26px; display:flex; align-items:center; justify-content:center;
     position:absolute; top:10px; right:10px;
+  }
+  .big-num{
+    font-family:'Baloo 2',sans-serif; font-weight:800; font-size:32px; color:var(--rose-d);
   }
   .mic{ font-size:26px; opacity:0.3; }
   .mic.has-clip{ opacity:1; }
@@ -129,7 +132,7 @@
 <div class="wrap">
   <header>
     <p class="title">🎙️ يا ماما بس اسمعيني</p>
-    <p class="subtitle">15 موقف بين أم وابنتها بعالم الجوال والسوشيال ميديا. اضغطي على أي بطاقة لتسمعي تبرير البنت بصوت حقيقي مسجّل.</p>
+    <p class="subtitle">اضغطي على أي بطاقة لتسمعي</p>
   </header>
 
   <div class="lockbar">
@@ -350,10 +353,8 @@ async function render(){
       btn.className = 'card-view';
       btn.setAttribute('aria-label', 'بطاقة رقم ' + c.id + ': ' + c.title);
       btn.innerHTML =
-        '<span class="num">' + c.id + '</span>' +
-        '<span class="mic' + (hasClip ? ' has-clip' : '') + '">🗣️</span>' +
-        '<span class="card-title">' + c.title + '</span>' +
-        (hasClip ? '' : '<span class="empty-hint">ما فيه تسجيل بعد</span>');
+        '<span class="big-num">' + c.id + '</span>' +
+        '<span class="mic' + (hasClip ? ' has-clip' : '') + '">🗣️</span>';
       btn.addEventListener('click', () => playClip(c.id, cardEl));
       cardEl.appendChild(btn);
     } else {
